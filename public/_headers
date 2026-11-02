@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'sha256-cha2C15W+5B9pgg3f0zonQV+tNtTVT4erdmkBL2Y6HM='; style-src 'self' 'sha256-3vBOaX3lgv0djIRlXKwcobe55NSA59pMslvI9ddNDA0='; img-src 'self'; font-src 'self'; connect-src 'self'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff

@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" id="metaDescription" content="Muestra de portafolio web de Brisa Hogar, marca ficticia de servicios de limpieza residencial para el hogar.">
+  <title id="pageTitle">Brisa Hogar | Muestra de portafolio de servicios de limpieza</title>
+  <style>
+    /* Variables de diseño y paleta acordada */
+    :root {
+      --color-bg-white: #FFFFFF;
+      --color-bg-light: #EFF8FC;
+      --color-text-main: #163447;
+      --color-text-muted: #435C6B;
+      --color-btn-primary: #176348;
+      --color-btn-hover: #0f4431;
+      --color-accent: #F4CE72;
+      --color-border: #C8DCE6;
+      --color-focus: #004B87;
+      --font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --touch-target: 44px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+    }
+
+    /* Reset y dimensionamiento */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Regla para preferencia de reducción de movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    html { scroll-padding-top: 1rem; }
+    @media (min-width: 768px) and (min-height: 641px) { html { scroll-padding-top: 5.5rem; } }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--color-text-main);
+      background-color: var(--color-bg-white);
+    }
+
+    /* Enlace accesible de salto al contenido */
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 1rem;
+      background-color: var(--color-text-main);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      outline: 3px solid var(--color-focus);
+    }
+
+    /* Foco visible de alto contraste */
+    a:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    /* Aviso para navegadores sin JavaScript */
+    .noscript-banner {
+      background-color: var(--color-bg-light);
+      border-bottom: 2px solid var(--color-accent);
+      padding: 0.75rem 0;
+      font-size: 0.875rem;
+      color: var(--color-text-main);
+    }
+
+    .noscript-banner p {
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Franja superior de demostración (mínimo 14 px) */
+    .demo-banner {
+      background-color: var(--color-text-main);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      align-items: flex-start;
+    }
+
+    .badge {
+      background-color: #A32020;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .demo-banner-inner p {
+      margin: 0;
+      line-height: 1.4;
+      font-size: 0.875rem;
+    }
+
+    /* Cabecera compacta con menú desplegable «Región e idioma» */
+    .site-header {
+      background-color: var(--color-bg-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0.75rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Distribución en móvil: fila 1 para marca y selector; fila 2 para navegación */
+    .site-header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "brand regional"
+        "nav nav";
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .brand-link {
+      grid-area: brand;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--color-text-main);
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+    }
+
+    .regional-menu {
+      grid-area: regional;
+      position: relative;
+    }
+
+    .main-navigation {
+      grid-area: nav;
+      width: 100%;
+    }
+
+    .main-navigation .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      margin: 0;
+      padding: 0.35rem 0 0 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .nav-menu a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      padding: 0 0.5rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .nav-menu a:hover {
+      color: var(--color-text-main);
+    }
+
+    /* Selector compacto accesible de Región e Idioma */
+    .regional-menu {
+      position: relative;
+    }
+
+    .regional-menu summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      padding: 0.375rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-light);
+      color: var(--color-text-main);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .regional-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .regional-menu summary:hover {
+      background-color: #E2F0F7;
+    }
+
+    .regional-dropdown-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background-color: var(--color-bg-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(22, 52, 71, 0.12);
+      padding: 1rem;
+      width: 260px;
+      /* Contención estricta al espacio de la pantalla con desplazamiento interno */
+      max-width: min(280px, calc(100vw - 2rem));
+      max-height: min(75vh, 75svh);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      z-index: 200;
+    }
+
+    .control-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .control-item label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .control-item select {
+      height: var(--touch-target);
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      padding: 0.375rem 0.625rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-white);
+      color: var(--color-text-main);
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+
+    /* Botones y controles táctiles garantizados */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      padding: 0.75rem 1.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--color-btn-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-btn-hover);
+    }
+
+    .btn-aux {
+      background-color: var(--color-bg-white);
+      color: var(--color-text-main);
+      border: 1px solid var(--color-border);
+      width: 100%;
+      font-size: 0.875rem;
+    }
+
+    .btn-aux:hover {
+      background-color: var(--color-bg-light);
+    }
+
+    /* Portada / Hero protagonista a dos columnas */
+    .hero-section {
+      padding: 2.5rem 0 3.5rem 0;
+      background-color: var(--color-bg-white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-accent {
+      display: block;
+      width: 28px;
+      height: 4px;
+      background-color: var(--color-accent);
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      line-height: 1.18;
+      font-weight: 700;
+      color: var(--color-text-main);
+      margin: 0 0 1.25rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-description {
+      font-size: 1.0625rem;
+      color: var(--color-text-muted);
+      margin: 0;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    .cta-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      align-items: flex-start;
+      margin-top: 1.75rem;
+    }
+
+    .cta-center {
+      align-items: center;
+    }
+
+    .demo-mode-inline {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+
+    /* Marcador arquitectónico de fotografía pendiente */
+    .hero-image-wrapper {
+      width: 100%;
+    }
+
+    .image-placeholder-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .placeholder-badge {
+      display: inline-block;
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .placeholder-specs {
+      font-size: 0.8125rem;
+      color: #6C8290;
+      margin-top: 0.5rem;
+      max-width: 280px;
+      line-height: 1.4;
+    }
+
+    /* Sección de servicios en bandas horizontales limpias */
+    .services-section {
+      padding: 4rem 0;
+      background-color: var(--color-bg-light);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .section-header {
+      text-align: left;
+      max-width: 650px;
+      margin: 0 0 2rem 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--color-text-main);
+      margin: 0 0 0.5rem 0;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      color: var(--color-text-muted);
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .services-bands {
+      border-top: 1px solid var(--color-border);
+    }
+
+    .service-band {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .service-band h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .service-band p {
+      margin: 0;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    /* Proceso de consulta hipotética */
+    .process-section {
+      padding: 3rem 0;
+      background-color: var(--color-bg-white);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .process-step {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      background-color: var(--color-bg-light);
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--color-btn-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .process-step h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.15rem;
+      color: var(--color-text-main);
+    }
+
+    .process-step p {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    /* Muestra estática de fecha regional */
+    .date-format-showcase {
+      padding: 1.5rem 0;
+      background-color: var(--color-bg-white);
+    }
+
+    .showcase-box {
+      background-color: var(--color-bg-light);
+      border: 1px solid var(--color-border);
+      border-left: 5px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .showcase-box h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.1rem;
+      color: var(--color-text-main);
+    }
+
+    .format-instruction {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+    }
+
+    .example-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .example-label {
+      font-size: 0.875rem;
+      color: var(--color-text-main);
+    }
+
+    .example-value {
+      font-size: 1.2rem;
+      color: var(--color-btn-primary);
+    }
+
+    /* Preguntas frecuentes */
+    .faq-section {
+      padding: 3rem 0;
+      background-color: var(--color-bg-light);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-white);
+      padding: 0.5rem 1.25rem;
+    }
+
+    .faq-item summary {
+      padding: 0.75rem 0;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      display: flex;
+      align-items: center;
+      color: var(--color-text-main);
+    }
+
+    .faq-item p {
+      margin: 0.25rem 0 1rem 0;
+      color: var(--color-text-muted);
+    }
+
+    /* Sección de cierre */
+    .closing-section {
+      padding: 3.5rem 0;
+      background-color: var(--color-bg-white);
+      text-align: center;
+    }
+
+    .closing-inner {
+      max-width: 650px;
+    }
+
+    .closing-inner h2 {
+      font-size: 1.6rem;
+      color: var(--color-text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .closing-inner p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Panel secundario de herramientas técnicas de prueba */
+    .test-tools-section {
+      padding: 1rem 0 3rem 0;
+      background-color: var(--color-bg-white);
+    }
+
+    .test-details {
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-light);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .test-details summary {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      display: flex;
+      align-items: center;
+      color: var(--color-text-main);
+    }
+
+    .test-panel-body {
+      padding: 0.75rem 0;
+    }
+
+    .status-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--color-text-main);
+    }
+
+    .status-indicator-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #8C9BA5;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-indicator-dot.active {
+      background-color: var(--color-btn-primary);
+    }
+
+    .status-indicator-dot.manual {
+      background-color: #004B87;
+    }
+
+    .test-panel-body p {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+    }
+
+    .test-chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-chip {
+      min-height: var(--touch-target);
+      min-width: var(--touch-target);
+      padding: 0.375rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-bg-white);
+      color: var(--color-text-main);
+      border: 1px solid var(--color-border);
+      cursor: pointer;
+    }
+
+    .btn-chip:hover {
+      background-color: #DEEBF2;
+    }
+
+    .test-log {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      font-family: monospace;
+      color: var(--color-text-muted);
+    }
+
+    /* Pie de página */
+    .site-footer {
+      background-color: var(--color-text-main);
+      color: #FFFFFF;
+      padding: 2rem 0;
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      color: #C8DCE6;
+    }
+
+    /* Panel nativo de consulta (elemento dialog) */
+    .modal-dialog {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0;
+      max-width: 480px;
+      width: 90%;
+      max-height: min(90vh, 90svh);
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(22, 52, 71, 0.3);
+      background-color: var(--color-bg-white);
+      color: var(--color-text-main);
+    }
+
+    .modal-dialog::backdrop {
+      background-color: rgba(22, 52, 71, 0.65);
+    }
+
+    .modal-inner {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--color-text-main);
+    }
+
+    .modal-close {
+      min-width: var(--touch-target);
+      min-height: var(--touch-target);
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      font-family: inherit;
+      color: var(--color-text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .modal-alert {
+      background-color: #FFF9E6;
+      border-left: 4px solid var(--color-accent);
+      color: var(--color-text-main);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+    }
+
+    .modal-alert p {
+      margin: 0;
+    }
+
+    .modal-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .modal-textarea {
+      width: 100%;
+      padding: 0.625rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--color-text-main);
+      background-color: var(--color-bg-light);
+      resize: none;
+    }
+
+    .modal-footer {
+      padding: 0.875rem 1.25rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Adaptación para pantallas de tablet y escritorio */
+    @media (min-width: 768px) {
+      .demo-banner-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .site-header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .main-navigation {
+        width: auto;
+        margin-left: auto;
+      }
+
+      .main-navigation .nav-menu {
+        border-top: none;
+        padding: 0;
+        gap: 0.5rem;
+      }
+
+      .nav-menu a {
+        font-size: 0.9375rem;
+      }
+
+      .hero-section {
+        padding: 4.5rem 0 5.5rem 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.75rem;
+        line-height: 1.14;
+      }
+
+      .image-placeholder-frame {
+        aspect-ratio: 5 / 4;
+      }
+
+      .service-band {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 2.5rem;
+      }
+
+      .service-band h3 {
+        flex: 0 0 260px;
+        font-size: 1.35rem;
+      }
+
+      .service-band p {
+        flex: 1 1 auto;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+  :root {
+  --color-text-muted: #435C6B;
+  --color-border: #C4D8E2;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.demo-banner {
+  background: #EFF8FC;
+  color: #163447;
+  border-bottom: 1px solid #C4D8E2;
+}
+.badge { background: #176348; }
+.demo-banner-inner { gap: .65rem 1rem; }
+.demo-banner-inner p { font-size: .9375rem; }
+
+.site-header { padding: .5rem 0; }
+.brand-link { font-size: 1.375rem; letter-spacing: -.04em; }
+.nav-menu a { border-radius: 6px; font-size: .9375rem; }
+.nav-menu a:hover { background: #EFF8FC; }
+.regional-menu summary { border-radius: 999px; white-space: nowrap; }
+.regional-dropdown-panel {
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(22, 52, 71, .16);
+}
+.control-item label { font-size: .875rem; }
+.control-item select { font-size: 1rem; }
+
+.hero-section {
+  padding: clamp(3rem, 7vw, 6.5rem) 0;
+}
+.hero-content { max-width: 650px; }
+.hero-eyebrow {
+  margin: 0 0 1rem;
+  color: #176348;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hero-accent { width: 48px; height: 5px; margin-bottom: 1.5rem; }
+.hero-content h1 {
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 6.2vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.hero-description {
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+}
+.btn-primary { border-radius: 999px; box-shadow: none; }
+.demo-mode-inline { max-width: 38ch; font-size: .9375rem; }
+
+.image-placeholder-frame {
+  min-height: 340px;
+  aspect-ratio: 1.08 / 1;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border: 0;
+  border-radius: 48% 48% 18px 18px;
+  background: #E5F2F6;
+  text-align: left;
+}
+.placeholder-art {
+  position: absolute;
+  inset: 9% 9% 21%;
+  overflow: hidden;
+  border-radius: 44% 44% 10px 10px;
+  background: #D3E8EF;
+}
+.placeholder-art::before {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 40%;
+  height: 48%;
+  border: 10px solid white;
+  background: #B9DCE7;
+  content: "";
+}
+.placeholder-art::after {
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  left: 8%;
+  height: 8%;
+  background: #C3DDE5;
+  content: "";
+}
+.placeholder-window-cross {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  right: 32%;
+  width: 5px;
+  height: 48%;
+  background: white;
+}
+.placeholder-window-cross::after {
+  position: absolute;
+  top: 48%;
+  left: -85px;
+  width: 170px;
+  height: 5px;
+  background: white;
+  content: "";
+}
+.placeholder-sofa {
+  position: absolute;
+  z-index: 2;
+  bottom: 8%;
+  left: 10%;
+  width: 48%;
+  height: 26%;
+  border-radius: 14px 14px 5px 5px;
+  background: white;
+  box-shadow: inset 0 -12px 0 #E3EFF2;
+}
+.placeholder-badge,
+.placeholder-specs {
+  position: relative;
+  z-index: 3;
+  color: #163447;
+  font-size: .9375rem;
+  line-height: 1.4;
+}
+.placeholder-badge {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.services-section,
+.faq-section {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  border: 0;
+  background: #EFF8FC;
+}
+.section-header { max-width: 720px; margin-bottom: 2.5rem; }
+.section-header h2 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.section-header p { max-width: 58ch; font-size: 1.0625rem; }
+.service-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  padding: 1.5rem 0;
+}
+.services-bands,
+.service-band { border-color: #B7D0DC; }
+
+.process-section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.process-grid { gap: 0; border-top: 1px solid #C4D8E2; }
+.process-step {
+  padding: 1.5rem 0;
+  border: 0;
+  border-bottom: 1px solid #C4D8E2;
+  border-radius: 0;
+  background: transparent;
+}
+.step-num {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: #176348;
+}
+.date-format-showcase { padding-bottom: 4rem; }
+.showcase-box {
+  border: 0;
+  border-left: 4px solid #F4CE72;
+  border-radius: 0;
+  background: #EFF8FC;
+}
+.faq-list { max-width: 850px; margin: 0; gap: 0; }
+.faq-item {
+  border: 0;
+  border-top: 1px solid #B7D0DC;
+  border-radius: 0;
+  background: transparent;
+}
+.faq-item:last-child { border-bottom: 1px solid #B7D0DC; }
+.faq-item summary { font-size: 1.0625rem; }
+
+.closing-section {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  background: #163447;
+  text-align: left;
+}
+.closing-inner { max-width: 820px; }
+.closing-inner h2 {
+  max-width: 17ch;
+  color: white;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+.closing-inner p,
+.closing-section .demo-mode-inline { color: #E2EEF3; }
+
+.test-tools-section { padding: 2rem 0 3rem; }
+.test-details { border-style: solid; border-radius: 12px; }
+.test-details summary,
+.test-panel-body p,
+.status-box,
+.btn-chip,
+.test-log { font-size: .875rem; }
+.test-log { overflow-wrap: anywhere; }
+.site-footer { font-size: .9375rem; }
+.modal-alert,
+.modal-label,
+.modal-textarea { font-size: 1rem; }
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  .service-band {
+    grid-template-columns: minmax(180px, .72fr) minmax(0, 1.6fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+  .process-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .hero-grid,
+  .process-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 23rem) {
+  .site-header-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "regional" "nav";
+    justify-items: start;
+  }
+  .regional-dropdown-panel { right: auto; left: 0; }
+}
+.hero-photo { display:block; width:100%; height:auto; aspect-ratio:12/11; object-fit:cover; object-position:50% 50%; border-radius:48% 48% 18px 18px; } @media(max-width:767px){.hero-photo{aspect-ratio:1/1;object-position:55% 50%;}} @media (max-width: 767px), (max-height: 640px) {
+  .site-header { position: static; top: auto; padding: 0.25rem 0; }
+  .site-header-inner { gap: 0.25rem 0.5rem; }
+  .main-navigation .nav-menu { gap: 0.125rem 0.375rem; padding-top: 0.125rem; }
+  .demo-banner { padding-block: 0.25rem; }
+  .hero-section { padding-block: 1.5rem 2rem; }
+  .services-section, .process-section, .faq-section { padding-block: 2rem; }
+  .section-header { margin-bottom: 1.25rem; }
+  .service-band { padding-block: 1rem; }
+  .closing-section { padding-block: 2rem; }
+  .test-tools-section { padding-block: 1rem 2rem; }
+  .regional-dropdown-panel {
+    position: fixed;
+    top: max(0.5rem, env(safe-area-inset-top));
+    right: max(0.5rem, env(safe-area-inset-right));
+    left: auto;
+    width: min(320px, calc(100vw - 1rem));
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .modal-dialog {
+    width: min(480px, calc(100vw - 1rem));
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+</style>
+</head>
+<body>
+  <!-- Enlace accesible para navegación por teclado -->
+  <a href="#main" class="skip-link" data-i18n="skipLink">Saltar al contenido</a>
+
+  <!-- Mensaje de respaldo cuando JavaScript no está habilitado -->
+  <noscript>
+    <div class="noscript-banner" role="status">
+      <div class="container">
+        <p><strong>Nota:</strong> Este sitio demostrativo utiliza JavaScript para la selección de idioma y el panel de consulta. El contenido informativo permanece accesible sin scripts.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- Aviso de demostración -->
+  <aside class="demo-banner" role="complementary" aria-label="Aviso de demostración" data-i18n-aria="demoAriaLabel">
+    <div class="container demo-banner-inner">
+      <span class="badge" data-i18n="demoBadge">Proyecto Demostrativo</span>
+      <p data-i18n="demoBannerText">
+        Este sitio web es una muestra de portafolio frontend. «Brisa Hogar» es una marca ficticia: no presta servicios comerciales, no posee sedes físicas ni dispone de cobertura operativa real.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Cabecera compacta: marca, selector y navegación como hijos directos de la cuadrícula -->
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a href="#main" class="brand-link">
+        <span class="brand-name">Brisa Hogar</span>
+      </a>
+
+      <details class="regional-menu" id="regionalMenu">
+        <summary aria-haspopup="true">
+          
+          <span data-i18n="labelRegionMenu">Región e idioma</span>
+        </summary>
+        <div class="regional-dropdown-panel" role="region" aria-label="Preferencias de región e idioma" data-i18n-aria="formAriaLabel">
+          <div class="control-item">
+            <label for="selectRegion" data-i18n="labelRegion">Región:</label>
+            <select id="selectRegion" name="region">
+              <option value="HN" data-i18n="optRegionHn">Honduras</option>
+              <option value="US" data-i18n="optRegionUs">Estados Unidos</option>
+              <option value="OTHER" data-i18n="optRegionOther">Otro país / Desconocido</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <label for="selectLanguage" data-i18n="labelLanguage">Idioma:</label>
+            <select id="selectLanguage" name="language">
+              <option value="es" data-i18n="optLangEs">Español</option>
+              <option value="en" data-i18n="optLangEn">English</option>
+            </select>
+          </div>
+
+          <div class="control-item">
+            <button type="button" id="btnAutoDetect" class="btn btn-aux" data-i18n="btnAutoDetect">Restablecer región e idioma</button>
+          </div>
+        </div>
+      </details>
+
+      <nav class="main-navigation" aria-label="Navegación principal" data-i18n-aria="navAriaLabel">
+        <ul class="nav-menu">
+          <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
+          <li><a href="#proceso" data-i18n="navProcess">Proceso</a></li>
+          <li><a href="#preguntas" data-i18n="navFaq">Preguntas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Presentación / Hero a dos columnas -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-accent" aria-hidden="true"></span>
+<p class="hero-eyebrow" data-i18n="heroEyebrow">Limpieza dom&#233;stica &#183; proyecto de portafolio</p>
+          <h1 data-i18n="heroTitle">Limpieza para que tu casa vuelva a sentirse en orden</h1>
+          <p class="hero-description" data-i18n="heroDesc">Una propuesta visual de limpieza para casas y apartamentos. Explora el concepto y abre una vista previa local de cotizaci&#243;n.</p>
+          <div class="cta-wrapper">
+            <button type="button" class="btn btn-primary trigger-whatsapp" data-i18n="btnWhatsapp">
+              Cotizar por WhatsApp
+            </button>
+            <span class="demo-mode-inline" data-i18n="demoInlineNotice">Aviso de demostraci&#243;n: solo vista previa local; no se abre WhatsApp ni se env&#237;a el mensaje.</span>
+          </div>
+        </div>
+
+        <!-- Marcador visual de fotografía pendiente con traducción bilingüe -->
+        <div class="hero-image-wrapper">
+          <img class="hero-photo" src="assets/brisa-hogar-salon.webp" alt="" width="1200" height="879" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios en bandas horizontales continuas -->
+    <section id="servicios" class="services-section">
+      <div class="container">
+        <header class="section-header">
+          <h2 data-i18n="servicesHeading">Servicios de limpieza &#183; concepto de portafolio</h2>
+          <p data-i18n="servicesSubheading">Modalidades de limpieza dom&#233;stica presentadas como muestra de portafolio.</p>
+        </header>
+
+        <div class="services-bands" role="region" aria-label="Lista de servicios" data-i18n-aria="servicesAriaLabel">
+          <article class="service-band">
+            <h3 data-i18n="srvHabitualTitle">Limpieza Habitual</h3>
+            <p data-i18n="srvHabitualDesc">
+              Limpieza regular de dormitorios, salas de estar, baños y cocina para mantener los espacios ordenados, limpios y libres de polvo
+            </p>
+          </article>
+
+          <article class="service-band">
+            <h3 data-i18n="srvProfundaTitle">Limpieza Profunda</h3>
+            <p data-i18n="srvProfundaDesc">
+              Intervención minuciosa con foco en áreas difíciles, desengrase detallado de cocinas, limpieza interna de vidrios, rieles y desinfección exhaustiva de azulejos.
+            </p>
+          </article>
+
+          <article class="service-band">
+            <h3 data-i18n="srvMudanzaTitle">Limpieza de Mudanza</h3>
+            <p data-i18n="srvMudanzaDesc">
+              Acondicionamiento intensivo para viviendas desocupadas, asegurando un espacio libre de residuos antes de habitarlo o para entregarlo en condiciones adecuadas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso de consulta hipotética -->
+    <section id="proceso" class="process-section">
+      <div class="container">
+        <header class="section-header">
+          <h2 data-i18n="processHeading">Una consulta, en tres momentos</h2>
+          <p data-i18n="processSubheading">Ejemplo ilustrativo: esta p&#225;gina no inicia solicitudes ni coordina servicios.</p>
+        </header>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3 data-i18n="step1Title">Contar lo que necesitas</h3>
+            <p data-i18n="step1Desc">En una consulta real, podr&#237;as describir el espacio y el tipo de limpieza que buscas.</p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3 data-i18n="step2Title">Definir el alcance</h3>
+            <p data-i18n="step2Desc">La conversaci&#243;n ayudar&#237;a a precisar las tareas relevantes para cada espacio.</p>
+          </div>
+
+          <div class="process-step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3 data-i18n="step3Title">Conversar los siguientes pasos</h3>
+            <p data-i18n="step3Desc">Cualquier fecha o detalle se confirmar&#237;a fuera de esta demostraci&#243;n.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demostración estática de formato regional de fecha -->
+    <section class="date-format-showcase">
+      <div class="container showcase-box">
+        <h3 data-i18n="exampleFormatHeading">Ejemplo de Formato Regional</h3>
+        <p id="dateFormatInstruction" class="format-instruction">
+          Las fechas de referencia de ejemplo se presentan siguiendo el orden geográfico configurado:
+        </p>
+        <div class="example-pill">
+          <span class="example-label" data-i18n="exampleDateLabel">Fecha de referencia de ejemplo:</span>
+          <strong id="regionStaticExample" class="example-value">15/10/2025</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section id="preguntas" class="faq-section">
+      <div class="container">
+        <header class="section-header">
+          <h2 data-i18n="faqHeading">Preguntas Frecuentes</h2>
+          <p data-i18n="faqSubheading">Respuestas claras a dudas habituales sobre la coordinación del servicio.</p>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faqQ1">¿Cuánto costaría?</summary>
+            <p data-i18n="faqA1">En un servicio real, el precio dependería del tamaño, las tareas y el estado del espacio. Esta demostración no ofrece tarifas.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faqQ2">¿Puedo reservar desde esta página?</summary>
+            <p data-i18n="faqA2">No. Los botones solo abren una vista previa local: no se env&#237;an mensajes ni se gestionan reservas desde esta p&#225;gina.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de cierre con segundo botón de consulta -->
+    <section class="closing-section">
+      <div class="container closing-inner">
+        <h2 data-i18n="closingHeading">&#191;Quieres ver c&#243;mo funciona la cotizaci&#243;n de muestra?</h2>
+        <p data-i18n="closingText">Abre la vista previa local para explorar el ejemplo de mensaje.</p>
+        <div class="cta-wrapper cta-center">
+          <button type="button" class="btn btn-primary trigger-whatsapp" data-i18n="btnWhatsapp">
+            Cotizar por WhatsApp
+          </button>
+          <span class="demo-mode-inline" data-i18n="demoInlineNotice">Aviso de demostraci&#243;n: solo vista previa local; no se abre WhatsApp ni se env&#237;a el mensaje.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección secundaria de pruebas técnicas (contraída por defecto) -->
+    <section class="test-tools-section" aria-label="Herramientas técnicas de prueba" data-i18n-aria="testAriaLabel">
+      <div class="container">
+        <details class="test-details" id="testDetails">
+          <summary data-i18n="testToolsSummary">Herramientas técnicas de prueba y simulación regional</summary>
+          <div class="test-panel-body">
+            <div class="status-box">
+              <span class="status-indicator-dot" id="statusDot" aria-hidden="true"></span>
+              <span id="statusLabel" class="status-label">Respaldo activo (OTHER / español)</span>
+            </div>
+            <p data-i18n="testToolsNotice">
+              Estas herramientas simulan códigos de país y latencias sin realizar llamadas externas a internet.
+            </p>
+            <div class="test-chips-group">
+              <button type="button" class="btn-chip" data-sim="HN" data-i18n="simBtnHn">Simular Honduras (HN)</button>
+              <button type="button" class="btn-chip" data-sim="US" data-i18n="simBtnUs">Simular EE. UU. (US)</button>
+              <button type="button" class="btn-chip" data-sim="OTHER" data-i18n="simBtnOther">Simular Otro país (OTHER)</button>
+              <button type="button" class="btn-chip" data-sim="TIMEOUT" data-i18n="simBtnTimeout">Simular Timeout (&gt; 2 seg)</button>
+            </div>
+            <div id="testLog" class="test-log" role="status" aria-live="polite"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        
+        <span class="brand-name">Brisa Hogar</span>
+      </div>
+      <p data-i18n="footerLegal">
+        © 2025 Brisa Hogar. Ejercicio de desarrollo web frontend para muestra de portafolio. Marca y contenidos simulados sin fines comerciales.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Diálogo nativo accesible para la consulta de WhatsApp -->
+  <dialog id="whatsappModal" class="modal-dialog" aria-labelledby="modalTitle">
+    <div class="modal-inner">
+      <header class="modal-header">
+        <h2 id="modalTitle" data-i18n="modalTitle">Consulta por WhatsApp (Simulación)</h2>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Cerrar ventana emergente" data-i18n-aria="modalCloseAria">✕</button>
+      </header>
+      <div class="modal-body">
+        <div class="modal-alert" role="status">
+          <p data-i18n="modalNotice">
+            <strong>Aviso de demostración:</strong> Este sitio es exclusivamente un proyecto de portafolio. No se abrirá la aplicación WhatsApp, no existe un número telefónico asignado ni se enviarán mensajes comerciales reales.
+          </p>
+        </div>
+        <label for="whatsappTemplateMsg" class="modal-label" data-i18n="modalLabelMsg">Mensaje de plantilla preconfigurado:</label>
+        <textarea id="whatsappTemplateMsg" class="modal-textarea" readonly rows="4" data-i18n="modalDefaultMsg">Hola, quisiera cotizar una limpieza. Tipo de servicio: [indicar]. Áreas o tamaño aproximado: [indicar]. Fecha preferida: [indicar]. ¿Qué tareas y materiales incluiría?</textarea>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" id="modalConfirmBtn" class="btn btn-aux" data-i18n="modalClose">Cerrar</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Lógica de control y adaptación regional -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Diccionario bilingüe completo
+      const DICTIONARY = {
+        es: {
+          statusDetected: "Detección aproximada del alojamiento (país)",
+          logStartingDetection: "Solicitando código de país al alojamiento...",
+          logDetected: "Código recibido y aplicado:",
+          logLocalFallback: "Vista previa local: se usa el respaldo sin consultar ubicación.",
+          logTimeout: "tiempo de espera agotado (2 segundos)",
+          logNetwork: "error de red",
+          logHttp: "respuesta HTTP no exitosa",
+          logJson: "respuesta JSON inválida",
+          logCountry: "código de país inválido",
+          pageTitle: "Brisa Hogar | Muestra de portafolio de servicios de limpieza",
+          metaDesc: "Muestra de portafolio web de Brisa Hogar, marca ficticia de servicios de limpieza residencial para el hogar.",
+          skipLink: "Saltar al contenido",
+          demoAriaLabel: "Aviso de demostración",
+          demoBadge: "Proyecto Demostrativo",
+          demoBannerText: "Este sitio web es una muestra de portafolio frontend. «Brisa Hogar» es una marca ficticia: no presta servicios comerciales, no posee sedes físicas ni dispone de cobertura operativa real.",
+          formAriaLabel: "Preferencias de región e idioma",
+          labelRegion: "Región:",
+          labelLanguage: "Idioma:",
+          optRegionHn: "Honduras",
+          optRegionUs: "Estados Unidos",
+          optRegionOther: "Otro país / Desconocido",
+          optLangEs: "Español",
+          optLangEn: "English",
+          labelRegionMenu: "Región e idioma",
+          btnAutoDetect: "Restablecer región e idioma",
+          navAriaLabel: "Navegación principal",
+          navServices: "Servicios",
+          navProcess: "Proceso",
+          navFaq: "Preguntas",
+          heroEyebrow: "Limpieza doméstica · proyecto de portafolio",
+          heroTitle: "Limpieza para que tu casa vuelva a sentirse en orden",
+          heroDesc: "Una propuesta visual de limpieza para casas y apartamentos. Explora el concepto y abre una vista previa local de cotización.",
+          imgPlaceholderAria: "Ilustración abstracta que señala el espacio para una fotografía de interior pendiente de verificación",
+          imgPlaceholderBadge: "Fotografía pendiente · fuente y licencia por verificar",
+          imgPlaceholderSpecs: "No se ha incorporado una fotografía: su fuente y condiciones de uso están pendientes de verificación.",
+          btnWhatsapp: "Cotizar por WhatsApp",
+          demoInlineNotice: "Aviso de demostración: solo vista previa local; no se abre WhatsApp ni se envía el mensaje.",
+          servicesHeading: "Servicios de limpieza · concepto de portafolio",
+          servicesSubheading: "Modalidades de limpieza doméstica presentadas como muestra de portafolio.",
+          servicesAriaLabel: "Lista de servicios",
+          srvHabitualTitle: "Limpieza Habitual",
+          srvHabitualDesc: "Limpieza regular de dormitorios, salas de estar, baños y cocina para mantener los espacios ordenados, limpios y libres de polvo",
+          srvProfundaTitle: "Limpieza Profunda",
+          srvProfundaDesc: "Intervención minuciosa con foco en áreas difíciles, desengrase detallado de cocinas, limpieza interna de vidrios, rieles y desinfección exhaustiva de azulejos.",
+          srvMudanzaTitle: "Limpieza de Mudanza",
+          srvMudanzaDesc: "Acondicionamiento intensivo para viviendas desocupadas, asegurando un espacio libre de residuos antes de habitarlo o para entregarlo en condiciones adecuadas.",
+          processHeading: "Una consulta, en tres momentos",
+          processSubheading: "Ejemplo ilustrativo: esta página no inicia solicitudes ni coordina servicios.",
+          step1Title: "Contar lo que necesitas",
+          step1Desc: "En una consulta real, podrías describir el espacio y el tipo de limpieza que buscas.",
+          step2Title: "Definir el alcance",
+          step2Desc: "La conversación ayudaría a precisar las tareas relevantes para cada espacio.",
+          step3Title: "Conversar los siguientes pasos",
+          step3Desc: "Cualquier fecha o detalle se confirmaría fuera de esta demostración.",
+          exampleFormatHeading: "Ejemplo de Formato Regional",
+          exampleDateLabel: "Fecha de referencia de ejemplo:",
+          instructionPrefix: "Las fechas de referencia de ejemplo se presentan siguiendo el orden geográfico configurado:",
+          orderDayMonthYear: "Día/Mes/Año (DD/MM/AAAA)",
+          orderMonthDayYear: "Mes/Día/Año (MM/DD/AAAA)",
+          faqHeading: "Preguntas Frecuentes",
+          faqSubheading: "Respuestas claras a dudas habituales sobre la coordinación del servicio.",
+          faqQ1: "¿Cuánto costaría?",
+          faqA1: "En un servicio real, el precio dependería del tamaño, las tareas y el estado del espacio. Esta demostración no ofrece tarifas.",
+          faqQ2: "¿Puedo reservar desde esta página?",
+          faqA2: "No. Los botones solo abren una vista previa local: no se envían mensajes ni se gestionan reservas desde esta página.",
+          closingHeading: "¿Quieres ver cómo funciona la cotización de muestra?",
+          closingText: "Abre la vista previa local para explorar el ejemplo de mensaje.",
+          testAriaLabel: "Herramientas técnicas de prueba",
+          testToolsSummary: "Herramientas técnicas de prueba y simulación regional",
+          testToolsNotice: "Las simulaciones de este panel son locales y no consultan ubicación. Sin preferencia manual válida, en HTTP/HTTPS se intenta detectar el país mediante el alojamiento; en una vista local se usa el respaldo. Si falla la detección, se aplica OTHER / español.",
+          simBtnHn: "Simular Honduras (HN)",
+          simBtnUs: "Simular EE. UU. (US)",
+          simBtnOther: "Simular Otro país (OTHER)",
+          simBtnTimeout: "Simular Timeout (> 2 seg)",
+          footerLegal: "© 2025 Brisa Hogar. Ejercicio de desarrollo web frontend para muestra de portafolio. Marca y contenidos simulados sin fines comerciales.",
+          modalTitle: "Consulta por WhatsApp (Simulación)",
+          modalCloseAria: "Cerrar ventana emergente",
+          modalNotice: "Aviso de demostración: Este sitio es exclusivamente un proyecto de portafolio. No se abrirá la aplicación WhatsApp, no existe un número telefónico asignado ni se enviarán mensajes comerciales reales.",
+          modalLabelMsg: "Mensaje de plantilla preconfigurado:",
+          modalDefaultMsg: "Hola, quisiera cotizar una limpieza. Tipo de servicio: [indicar]. Áreas o tamaño aproximado: [indicar]. Fecha preferida: [indicar]. ¿Qué tareas y materiales incluiría?",
+          modalClose: "Cerrar",
+          statusFallback: "Respaldo activo (OTHER / español)",
+          statusManual: "Preferencia manual activa",
+          statusSimulated: "Simulación de prueba activa",
+          logStarting: "Iniciando simulación:",
+          logApplied: "Simulación aplicada:",
+          logFallback: "Respaldo activado:",
+          logReset: "Preferencia manual eliminada. Respaldo predeterminado activo.",
+        },
+        en: {
+          statusDetected: "Approximate hosting detection (country)",
+          logStartingDetection: "Requesting country code from the host...",
+          logDetected: "Country code received and applied:",
+          logLocalFallback: "Local preview: using the fallback without a location lookup.",
+          logTimeout: "request timed out (2 seconds)",
+          logNetwork: "network error",
+          logHttp: "unsuccessful HTTP response",
+          logJson: "invalid JSON response",
+          logCountry: "invalid country code",
+          pageTitle: "Brisa Hogar | Home cleaning services portfolio demo",
+          metaDesc: "Web portfolio demonstration for Brisa Hogar, a fictitious residential cleaning brand.",
+          skipLink: "Skip to main content",
+          demoAriaLabel: "Demo project notice",
+          demoBadge: "Demo Project",
+          demoBannerText: "This website is a frontend portfolio demonstration. \"Brisa Hogar\" is a fictitious brand: it does not provide commercial services, has no physical offices, and maintains no real operational coverage.",
+          formAriaLabel: "Region and language preferences",
+          labelRegion: "Region:",
+          labelLanguage: "Language:",
+          optRegionHn: "Honduras",
+          optRegionUs: "United States",
+          optRegionOther: "Other country / Unknown",
+          optLangEs: "Español",
+          optLangEn: "English",
+          labelRegionMenu: "Region & language",
+          btnAutoDetect: "Reset region and language",
+          navAriaLabel: "Main navigation",
+          navServices: "Services",
+          navProcess: "Process",
+          navFaq: "FAQ",
+          heroEyebrow: "Home cleaning · portfolio concept",
+          heroTitle: "Cleaning so your home feels orderly again",
+          heroDesc: "A visual concept for home cleaning. Explore the idea and open a local quote preview.",
+          imgPlaceholderAria: "Abstract illustration marking the space for an interior photo that still needs verification",
+          imgPlaceholderBadge: "Photo pending · source and license to be verified",
+          imgPlaceholderSpecs: "No photo is included: its source and terms of use still need verification.",
+          btnWhatsapp: "Quote via WhatsApp",
+          demoInlineNotice: "Demo notice: local preview only; WhatsApp will not open and no message will be sent.",
+          servicesHeading: "Cleaning services · portfolio concept",
+          servicesSubheading: "Home cleaning options presented as a portfolio sample.",
+          servicesAriaLabel: "List of cleaning services",
+          srvHabitualTitle: "Routine Cleaning",
+          srvHabitualDesc: "Regular cleaning of bedrooms, living areas, bathrooms, and the kitchen to keep spaces tidy, clean, and dust-free.",
+          srvProfundaTitle: "Deep Cleaning",
+          srvProfundaDesc: "Detailed sanitization focused on demanding areas, kitchen degreasing, internal window tracks, and thorough tile scrubbing.",
+          srvMudanzaTitle: "Move-In / Move-Out Cleaning",
+          srvMudanzaDesc: "Intensive sanitization for vacant properties, ensuring spaces are debris-free before moving in or prior to rental handovers.",
+          processHeading: "An inquiry, in three steps",
+          processSubheading: "Illustrative example: this page does not start requests or coordinate services.",
+          step1Title: "Describe what you need",
+          step1Desc: "In a real inquiry, you could describe your space and the type of cleaning you have in mind.",
+          step2Title: "Define the scope",
+          step2Desc: "The conversation would help clarify which tasks are relevant to each space.",
+          step3Title: "Discuss next steps",
+          step3Desc: "Any date or detail would be confirmed outside this demonstration.",
+          exampleFormatHeading: "Regional Format Example",
+          exampleDateLabel: "Sample reference date:",
+          instructionPrefix: "Sample reference dates are presented following the configured regional order:",
+          orderDayMonthYear: "Day/Month/Year (DD/MM/YYYY)",
+          orderMonthDayYear: "Month/Day/Year (MM/DD/YYYY)",
+          faqHeading: "Frequently Asked Questions",
+          faqSubheading: "Clear answers to common questions regarding service arrangements.",
+          faqQ1: "How much would it cost?",
+          faqA1: "In a real service, the price would depend on size, tasks, and property condition. This demonstration does not provide rates.",
+          faqQ2: "Can I book from this page?",
+          faqA2: "No. The buttons only open a local preview: no messages are sent and no bookings are managed on this page.",
+          closingHeading: "Want to see how the sample quote works?",
+          closingText: "Open the local preview to explore the sample message.",
+          testAriaLabel: "Technical testing tools",
+          testToolsSummary: "Technical testing tools & regional simulation",
+          testToolsNotice: "The simulations in this panel are local and do not look up location. Without a valid manual preference, an HTTP/HTTPS page queries the host for the country; a local file uses the fallback. If detection fails, OTHER / Spanish is applied.",
+          simBtnHn: "Simulate Honduras (HN)",
+          simBtnUs: "Simulate US (US)",
+          simBtnOther: "Simulate Other Country (OTHER)",
+          simBtnTimeout: "Simulate Timeout (> 2 sec)",
+          footerLegal: "© 2025 Brisa Hogar. Frontend portfolio web development demonstration. Simulated brand without commercial operations.",
+          modalTitle: "WhatsApp Inquiry (Simulation)",
+          modalCloseAria: "Close popup window",
+          modalNotice: "Demo Notice: This site is strictly a portfolio demonstration. The WhatsApp app will not be launched, no real telephone number exists, and no commercial messages are sent.",
+          modalLabelMsg: "Pre-configured template message:",
+          modalDefaultMsg: "Hello, I would like to request a cleaning quote. Service type: [specify]. Approximate areas or size: [specify]. Preferred date: [specify]. What tasks and supplies would it include?",
+          modalClose: "Close",
+          statusFallback: "Fallback active (OTHER / Spanish)",
+          statusManual: "Manual preference active",
+          statusSimulated: "Active test simulation",
+          logStarting: "Starting simulation:",
+          logApplied: "Simulation applied:",
+          logFallback: "Fallback activated:",
+          logReset: "Manual preference removed. Default fallback active.",
+        }
+      };
+
+      const REGION_MATRIX = {
+        HN: { initialLang: 'es', dateFormat: 'DD/MM/AAAA' },
+        US: { initialLang: 'en', dateFormat: 'MM/DD/AAAA' },
+        OTHER: { initialLang: 'es', dateFormat: 'DD/MM/AAAA' }
+      };
+
+      const ALLOWED_LANGUAGES = ['es', 'en'];
+      const STORAGE_KEY = 'brisa_regional_pref_final';
+      const STATIC_DATE = { day: '15', month: '10', year: '2025' };
+
+      // Identificador de control de concurrencia
+      let activeDetectionId = 0;
+let activeDetectionController = null;
+
+function invalidateDetection() {
+  activeDetectionId++;
+  if (activeDetectionController) {
+    activeDetectionController.abort();
+    activeDetectionController = null;
+  }
+  return activeDetectionId;
+}
+
+      let state = {
+        region: 'OTHER',
+        language: 'es',
+        isManual: false,
+        statusType: 'fallback',
+        statusDetail: ''
+      };
+
+      // Elementos del DOM
+      const selectRegion = document.getElementById('selectRegion');
+      const selectLanguage = document.getElementById('selectLanguage');
+      const btnAutoDetect = document.getElementById('btnAutoDetect');
+const regionalMenu = document.getElementById('regionalMenu');
+const regionalMenuSummary = regionalMenu.querySelector('summary');
+      const statusLabel = document.getElementById('statusLabel');
+      const statusDot = document.getElementById('statusDot');
+      const regionStaticExample = document.getElementById('regionStaticExample');
+      const dateFormatInstruction = document.getElementById('dateFormatInstruction');
+      const testLog = document.getElementById('testLog');
+      const simButtons = document.querySelectorAll('.btn-chip');
+
+      // Elementos del diálogo modal nativo
+      const modalDialog = document.getElementById('whatsappModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+      const triggerButtons = document.querySelectorAll('.trigger-whatsapp');
+      const whatsappTemplateMsg = document.getElementById('whatsappTemplateMsg');
+      let lastActiveTrigger = null;
+
+      // Mecanismo de almacenamiento seguro con respaldo en memoria
+      const memoryStore = {};
+      const safeStorage = {
+        get: function (key) {
+          try {
+            return localStorage.getItem(key);
+          } catch (e) {
+            return memoryStore[key] || null;
+          }
+        },
+        set: function (key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (e) {
+            memoryStore[key] = value;
+          }
+        },
+        remove: function (key) {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {
+            delete memoryStore[key];
+          }
+        }
+      };
+
+      function getFormattedDate(region) {
+        if (region === 'US') {
+          return `${STATIC_DATE.month}/${STATIC_DATE.day}/${STATIC_DATE.year}`;
+        }
+        return `${STATIC_DATE.day}/${STATIC_DATE.month}/${STATIC_DATE.year}`;
+      }
+
+      // Actualización de la interfaz, textos, atributos y metadatos
+      function renderUI() {
+        const lang = state.language;
+        const texts = DICTIONARY[lang] || DICTIONARY.es;
+
+        // Actualizar atributo de idioma en la raíz del documento
+        if (state.region === 'HN' && lang === 'es') {
+          document.documentElement.lang = 'es-HN';
+        } else if (state.region === 'US' && lang === 'en') {
+          document.documentElement.lang = 'en-US';
+        } else {
+          document.documentElement.lang = lang;
+        }
+
+        // Título del documento y meta descripción
+        if (texts.pageTitle) {
+          document.title = texts.pageTitle;
+        }
+        const metaDescEl = document.getElementById('metaDescription') || document.querySelector('meta[name="description"]');
+        if (metaDescEl && texts.metaDesc) {
+          metaDescEl.setAttribute('content', texts.metaDesc);
+        }
+
+        // Traducción de contenidos de texto
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (texts[key]) {
+            el.textContent = texts[key];
+          }
+        });
+
+        // Traducción de atributos accesibles
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+          const key = el.getAttribute('data-i18n-aria');
+          if (texts[key]) {
+            el.setAttribute('aria-label', texts[key]);
+          }
+        });
+
+        // Contenido del área de texto del modal
+        if (whatsappTemplateMsg) {
+          whatsappTemplateMsg.value = texts.modalDefaultMsg;
+        }
+
+        // Sincronización de selectores
+        selectRegion.value = state.region;
+        selectLanguage.value = state.language;
+
+        // Actualización del ejemplo estático y su instrucción
+        regionStaticExample.textContent = getFormattedDate(state.region);
+        const orderStr = state.region === 'US' ? texts.orderMonthDayYear : texts.orderDayMonthYear;
+        dateFormatInstruction.textContent = `${texts.instructionPrefix} ${orderStr}.`;
+
+        // Indicador de estado en el panel de pruebas
+        statusDot.className = 'status-indicator-dot';
+        if (state.statusType === 'manual') {
+  statusDot.classList.add('manual');
+  statusLabel.textContent = `${texts.statusManual} (${state.region})`;
+} else if (state.statusType === 'simulated') {
+  statusDot.classList.add('active');
+  statusLabel.textContent = `${texts.statusSimulated}: ${state.statusDetail}`;
+} else if (state.statusType === 'detected') {
+  statusDot.classList.add('active');
+  statusLabel.textContent = `${texts.statusDetected}: ${state.statusDetail}`;
+} else {
+  statusLabel.textContent = texts.statusFallback;
+}
+      }
+
+      // Modificación manual: invalida operaciones asíncronas previas
+      function handleManualChange(newRegion, newLang) {
+        invalidateDetection();
+
+        state.isManual = true;
+        state.statusType = 'manual';
+        state.region = REGION_MATRIX[newRegion] ? newRegion : 'OTHER';
+
+        if (newLang && ALLOWED_LANGUAGES.includes(newLang)) {
+          state.language = newLang;
+        } else {
+          state.language = REGION_MATRIX[state.region].initialLang;
+        }
+
+        safeStorage.set(STORAGE_KEY, JSON.stringify({
+          isManual: true,
+          region: state.region,
+          language: state.language
+        }));
+
+        if (testLog) testLog.textContent = '';
+        renderUI();
+      }
+
+      // Simulación asíncrona controlada con temporizador estricto
+      function triggerSimulation(targetCode) {
+        const thisDetectionId = invalidateDetection();
+        state.statusType = 'fallback';
+        renderUI();
+
+        const currentTexts = DICTIONARY[state.language] || DICTIONARY.es;
+        if (testLog) {
+          testLog.textContent = `[${new Date().toLocaleTimeString()}] ${currentTexts.logStarting} ${targetCode}...`;
+        }
+
+        const simPromise = new Promise((resolve, reject) => {
+          const timer = setTimeout(() => {
+            reject(new Error("Timeout excedido (> 2000 ms)"));
+          }, 2000);
+
+          const delay = targetCode === 'TIMEOUT' ? 2200 : 300;
+
+          setTimeout(() => {
+            if (targetCode === 'TIMEOUT') return;
+            clearTimeout(timer);
+            resolve(targetCode);
+          }, delay);
+        });
+
+        simPromise
+          .then(resRegion => {
+            // Descartar si el usuario cambió manualmente o se inició otra prueba
+            if (thisDetectionId !== activeDetectionId || state.isManual) {
+              return;
+            }
+
+            const valid = REGION_MATRIX[resRegion] ? resRegion : 'OTHER';
+            state.region = valid;
+            state.language = REGION_MATRIX[valid].initialLang;
+            state.statusType = 'simulated';
+            state.statusDetail = valid;
+            renderUI();
+            const updatedTexts = DICTIONARY[state.language] || DICTIONARY.es;
+            if (testLog) testLog.textContent = `${updatedTexts.logApplied} ${valid}`;
+          })
+          .catch(err => {
+            if (thisDetectionId !== activeDetectionId || state.isManual) {
+              return;
+            }
+
+            state.region = 'OTHER';
+            state.language = 'es';
+            state.statusType = 'fallback';
+            renderUI();
+            const updatedTexts = DICTIONARY[state.language] || DICTIONARY.es;
+            if (testLog) testLog.textContent = `${updatedTexts.logFallback} ${err.message}`;
+          });
+      }
+
+      // Restablecer la preferencia manual y regresar a detección predeterminada
+      function getDetectionErrorText(error, texts) {
+  switch (error && error.message) {
+    case 'timeout':
+      return texts.logTimeout;
+    case 'http':
+      return texts.logHttp;
+    case 'json':
+      return texts.logJson;
+    case 'country':
+      return texts.logCountry;
+    default:
+      return texts.logNetwork;
+  }
+}
+
+function detectCountry() {
+  const thisDetectionId = invalidateDetection();
+
+  state.region = 'OTHER';
+  state.language = 'es';
+  state.isManual = false;
+  state.statusType = 'fallback';
+  state.statusDetail = '';
+  renderUI();
+
+  const texts = DICTIONARY[state.language] || DICTIONARY.es;
+  if (testLog) {
+    testLog.textContent = texts.logStartingDetection;
+  }
+
+  if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+    if (testLog) testLog.textContent = texts.logLocalFallback;
+    return;
+  }
+
+  const controller = new AbortController();
+  activeDetectionController = controller;
+  const startedAt = performance.now();
+  let timeoutId;
+
+  const requestCountry = (async () => {
+    const response = await fetch('/api/country', {
+      method: 'GET',
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal
+    });
+
+    if (!response.ok) throw new Error('http');
+
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new Error('json');
+    }
+
+    if (performance.now() - startedAt >= 2000) {
+      throw new Error('timeout');
+    }
+
+    if (
+      !payload ||
+      !['HN', 'US', 'OTHER'].includes(payload.country)
+    ) {
+      throw new Error('country');
+    }
+
+    return payload.country;
+  })();
+
+  const timeout = new Promise((resolve, reject) => {
+    timeoutId = window.setTimeout(() => {
+      controller.abort();
+      reject(new Error('timeout'));
+    }, 2000);
+  });
+
+  Promise.race([requestCountry, timeout])
+    .then(country => {
+      if (thisDetectionId !== activeDetectionId || state.isManual) return;
+
+      state.region = country;
+      state.language = REGION_MATRIX[country].initialLang;
+      state.statusType = 'detected';
+      state.statusDetail = country;
+      renderUI();
+
+      const updatedTexts = DICTIONARY[state.language] || DICTIONARY.es;
+      if (testLog) {
+        testLog.textContent = `${updatedTexts.logDetected} ${country}`;
+      }
+    })
+    .catch(error => {
+      if (thisDetectionId !== activeDetectionId || state.isManual) return;
+
+      state.region = 'OTHER';
+      state.language = 'es';
+      state.statusType = 'fallback';
+      state.statusDetail = '';
+      renderUI();
+
+      const updatedTexts = DICTIONARY.es;
+      if (testLog) {
+        testLog.textContent =
+          `${updatedTexts.logFallback} ${getDetectionErrorText(error, updatedTexts)}`;
+      }
+    })
+    .finally(() => {
+      window.clearTimeout(timeoutId);
+      if (
+        thisDetectionId === activeDetectionId &&
+        activeDetectionController === controller
+      ) {
+        activeDetectionController = null;
+      }
+    });
+}
+
+function resetToAuto() {
+  invalidateDetection();
+  safeStorage.remove(STORAGE_KEY);
+  state.isManual = false;
+  state.region = 'OTHER';
+  state.language = 'es';
+  state.statusType = 'fallback';
+  state.statusDetail = '';
+  renderUI();
+
+  const texts = DICTIONARY.es;
+  if (testLog) testLog.textContent = texts.logReset;
+  detectCountry();
+
+}
+
+      // Manejo accesible del diálogo modal
+      function openModal(triggerBtn) {
+        lastActiveTrigger = triggerBtn;
+        if (typeof modalDialog.showModal === 'function') {
+          modalDialog.showModal();
+        } else {
+          modalDialog.setAttribute('open', '');
+        }
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        if (typeof modalDialog.close === 'function') {
+          modalDialog.close();
+        } else {
+          modalDialog.removeAttribute('open');
+        }
+        if (lastActiveTrigger) {
+          lastActiveTrigger.focus();
+        }
+      }
+
+      // Asignación de eventos
+      selectRegion.addEventListener('change', (e) => {
+        handleManualChange(e.target.value, state.language);
+      });
+
+      selectLanguage.addEventListener('change', (e) => {
+        handleManualChange(state.region, e.target.value);
+      });
+
+      btnAutoDetect.addEventListener('click', resetToAuto);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !modalDialog.open && regionalMenu.open) {
+    event.preventDefault();
+    regionalMenu.open = false;
+    regionalMenuSummary.focus();
+  }
+});
+
+document.addEventListener('click', (event) => {
+  if (regionalMenu.open && !regionalMenu.contains(event.target)) {
+    regionalMenu.open = false;
+  }
+});
+
+      simButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const simTarget = btn.getAttribute('data-sim');
+          const details = document.getElementById('testDetails');
+          if (details) details.open = true;
+          state.isManual = false;
+          safeStorage.remove(STORAGE_KEY);
+          triggerSimulation(simTarget);
+        });
+      });
+
+      triggerButtons.forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn));
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalConfirmBtn.addEventListener('click', closeModal);
+
+      // Cierre al pulsar sobre el backdrop exterior
+      modalDialog.addEventListener('click', (e) => {
+        if (e.target === modalDialog) {
+          closeModal();
+        }
+      });
+
+      // Devolución del foco al cerrar con Escape nativo
+      modalDialog.addEventListener('close', () => {
+        if (lastActiveTrigger) {
+          lastActiveTrigger.focus();
+        }
+      });
+
+      // Inicialización al cargar la página
+      function init() {
+        const saved = safeStorage.get(STORAGE_KEY);
+        if (saved) {
+          try {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.isManual && REGION_MATRIX[parsed.region]) {
+              state.region = parsed.region;
+              state.language = ALLOWED_LANGUAGES.includes(parsed.language)
+                ? parsed.language
+                : REGION_MATRIX[parsed.region].initialLang;
+              state.isManual = true;
+              state.statusType = 'manual';
+              renderUI();
+              return;
+            }
+          } catch (e) {
+            safeStorage.remove(STORAGE_KEY);
+          }
+        }
+
+        // Estado inicial predeterminado seguro
+        state.region = 'OTHER';
+        state.language = 'es';
+        state.isManual = false;
+        state.statusType = 'fallback';
+        renderUI();
+        detectCountry();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
